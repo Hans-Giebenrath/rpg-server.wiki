@@ -19,25 +19,26 @@ Hell, this is some great piece of software!
 ### [PostgreSQL](http://www.postgresql.org)
 
 PostgreSQL is a great database software. I actually have no clue which version is the minimum required, but I use 9.4. Prepare a database user to run with, and set up all required configurations. And you need the pgcrypto extension.  
-* So, install the following packages: postgresql, postgresql-client, postgresql-contrib-9.4, libpq5 (Change the version numbers accordingly.)
+* packages: postgresql, postgresql-client, postgresql-contrib-9.4, libpq5 (Change the version numbers accordingly.)
 * for compiling from source: libpq-dev
 * Create a database user  
   The default database name is "rpg". If you want another one, change every occurrence of "rpg" in every sql/\*.sql file, and also adapt the config.ini.
 * Create the according [.pgpass](http://www.postgresql.org/docs/9.4/static/libpq-pgpass.html) file in the home directory.
-* Create a .pgpass file in the home directory of the user, who runs the server. You find the information about this in the web.
 
 ### OpenSSL
 
 For encryption, OpenSSL is required.
-* Install libssl1.0 (change the version number accordingly)
+* package: libssl1.0 (change the version number accordingly)
+* For compiling from source: libssql-dev (maybe?)
 * Create a keypair, and adopt the names in the config.ini file. (Standard: aws-server.key and aws-server.cert)
-If you want to compile from source, maybe you also need libssql-dev.
 
 ### Image resizing tool.
 
 There is a gallery feature included, and therefore, the images have to be resized to a thumbnail with a maximum dimension of 200x200 pixels, and a medium version with 600x600 pixels. Maybe, this will change in the future, though, as pixels shrink further.
-* install imagemagick
-You can also choose another tool. But then adapt the convertingscript with you program.
+
+* package: imagemagick
+
+You can also choose another tool. But then adapt the convertingscript.
 
 ### [Dojo Toolkit](http://dojotoolkit.org)
 
@@ -73,22 +74,9 @@ This is not really an installation ... it is more like a start.
 * For _not_ compiling from source: Place the binary from the releases into the repository's root directory.
 * Run the sql/database.sql script to create all tables and so on.
   * Go into the sql directory
-  * Log into psql (psql -U <username>)
+  * Log into psql (psql -U \<username\>)
   * type: \ir database.sql
 * Start screen or try get it up and running with systemd.
-* Start the server with ./server (or server.<ext> if you haven't renamed it)
+* Start the server with ./server (or server.\<ext\> if you haven't renamed it)
 
-You now should be able to connect to it via your browser (https://<ip-address>:<Port>). Can you see it? I hope so! Please give me feedback, if you had struggles.
-
-## Plans for the future
-
-* Minify the JavaScript sources. They are far too big.
-* Clean the JavaScript files. The naming scheme should be made consistent, and also the structure inside the packages.
-* It would be cool to have a site with an overview over all permissions.
-* Understand, how to extend marked correctly, to add more features to the textlayout (easier private regions, and maybe some other stuff.)
-* Test everything ... :D
-* React to your ideas!
-* Error / notification messages are not good yet.
-  * They should be printed better to the user
-  * Or printed at all, if necessary.
-* i18n would be nice ...
+You now should be able to connect to it via your browser (https://\<ip-address\>:\<Port\>). Can you see it? I hope so! Please give me feedback, if you had struggles.
